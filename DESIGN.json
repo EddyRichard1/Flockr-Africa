@@ -1,0 +1,43 @@
+{
+  "project": "Flockr Booth Lead Capture",
+  "version": "2.0.0",
+  "source_of_truth": "Flockr_Design_System.md",
+  "philosophy": {
+    "name": "Trust & Specificity",
+    "principles": [
+      "One ledger: verified identity, verified traders, verified trades.",
+      "Numbers persuade — lead with a stat where one exists.",
+      "No hype adjectives; name trust primitives (escrow, KYC, permits).",
+      "Flat brand-brown or cream surfaces — no gradients, no glows."
+    ]
+  },
+  "direction": "A - Ledger (dark brand-brown, gold accent, stat-forward)",
+  "tokens": {
+    "colors": {
+      "brand_strong": "#744214",
+      "brand": "#C1743A",
+      "brand_hover": "#D4844A",
+      "accent": "#E09960",
+      "gold": "#D9A441",
+      "gold_hover": "#E6B858",
+      "green": "#4B9E6A",
+      "danger": "#C4502A",
+      "bg_base": "#180900",
+      "bg_raised": "#2C1400",
+      "bg_overlay": "#3D1E06",
+      "light_bg": "#F5EDE3",
+      "ink": "#180900"
+    },
+    "typography": {
+      "display": "Lora (headlines, stat numbers)",
+      "sans": "Work Sans (UI, body, labels)",
+      "self_hosted": true
+    },
+    "radius": { "sm": "6px", "md": "10px", "lg": "16px" }
+  },
+  "motion": {
+    "rule": "Simple fast opacity/color fades. No bounce/spring.",
+    "durations": { "fast": "150ms", "base": "200ms" },
+    "easing": "cubic-bezier(0, 0, 0.2, 1)"
+  }
+}

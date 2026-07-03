@@ -1,0 +1,173 @@
+{
+  "screens": [
+    {
+      "id": "splash",
+      "type": "splash",
+      "content": {
+        "headline": "Flockr",
+        "subtext": "Every animal. Every trade. One ledger."
+      },
+      "behavior": {
+        "auto_advance": true,
+        "duration": 5000
+      }
+    },
+    {
+      "id": "name",
+      "type": "conversational",
+      "content": {
+        "step_label": "STEP 1 OF 5",
+        "question": ["Welcome to", "the Flockr booth."],
+        "subtext": "Africa's livestock economy runs on trust — verified animals, verified traders, verified trades. Let's start with your name.",
+        "label": "FULL NAME",
+        "placeholder": "Enter your name...",
+        "cta": "Continue →",
+        "context_stats": [
+          { "num": "US$210B", "label": "Annual Economy" },
+          { "num": "1/3", "label": "Of World's Livestock Is African" }
+        ]
+      },
+      "validation": { "required": true }
+    },
+    {
+      "id": "organisation",
+      "type": "conversational_group",
+      "content": {
+        "step_label": "STEP 2 OF 5",
+        "question": ["Good to meet you,", "{name}.", "What's your trade?"],
+        "subtext": "Farmer, buyer, vet, transporter or partner — knowing your role tells us which part of the platform to open for you.",
+        "fields": [
+          { "id": "organisation", "label": "FARM OR BUSINESS", "type": "text", "placeholder": "e.g. Mutamaiyu Farm" },
+          { "id": "role", "label": "YOUR ROLE", "type": "text", "placeholder": "e.g. Farmer / Trader / Vet" }
+        ],
+        "proof_card": {
+          "title": "One platform, every role",
+          "text": "Farmers, buyers, veterinarians, transporters, insurers and input suppliers all trade on the same trusted ledger."
+        },
+        "cta": "Next →"
+      }
+    },
+    {
+      "id": "contact",
+      "type": "conversational_group",
+      "content": {
+        "step_label": "STEP 3 OF 5",
+        "question": ["Where should we send", "your access,", "{name}?"],
+        "subtext": "One message with your tailored access. Relevant to how you trade. No noise.",
+        "fields": [
+          { "id": "email", "label": "DIRECT EMAIL", "type": "email", "placeholder": "your@email.com" },
+          { "id": "phone", "label": "PHONE", "type": "tel", "placeholder": "+254 700 000 000" }
+        ],
+        "proof_card": {
+          "title": "Protected by M-Pesa escrow",
+          "text": "Funds are held securely until a buyer confirms delivery — no more sending money and hoping for the best."
+        },
+        "cta": "Choose what you need →"
+      }
+    },
+    {
+      "id": "product_list",
+      "type": "selection_grid",
+      "content": {
+        "step_label": "STEP 4 OF 5",
+        "question": ["What brings you to", "Flockr,", "{name}?"],
+        "subtext": "Select one or more. We'll tailor your access around them.",
+        "options": [
+          {
+            "id": "marketplace",
+            "label": "Livestock Marketplace",
+            "description": "Buy & sell verified animals, escrow-protected",
+            "proof": "15K+ live listings · escrow-protected",
+            "cta_label": "Explore the Marketplace →",
+            "icon": "Store",
+            "feedback": {
+              "subtext": "Our marketplace team will help you start buying and selling verified livestock.",
+              "tag": "Marketplace"
+            }
+          },
+          {
+            "id": "farm_management",
+            "label": "Farm Management",
+            "description": "Track health, breeding, vaccinations & production",
+            "proof": "Complete digital farm records",
+            "cta_label": "Set up Farm Management →",
+            "icon": "ClipboardList",
+            "feedback": {
+              "subtext": "We'll get you set up with digital animal profiles and health tracking for your farm.",
+              "tag": "Farm Management"
+            }
+          },
+          {
+            "id": "vet_services",
+            "label": "Vet Services & Telemedicine",
+            "description": "KVB-registered vets, video consults, AI symptom check",
+            "proof": "KVB-registered vets · 24/7",
+            "cta_label": "Connect me with a Vet →",
+            "icon": "Stethoscope",
+            "feedback": {
+              "subtext": "Our vet network team will connect you with KVB-registered veterinarians and telemedicine.",
+              "tag": "Vet & Telemedicine"
+            }
+          },
+          {
+            "id": "transport",
+            "label": "Trusted Transport",
+            "description": "Verified transporters, tracked movement",
+            "proof": "NTSA-verified · GPS tracked",
+            "cta_label": "Arrange Transport →",
+            "icon": "Truck",
+            "feedback": {
+              "subtext": "Our logistics team will help you book NTSA-compliant transporters with live GPS tracking.",
+              "tag": "Transport & Logistics"
+            }
+          },
+          {
+            "id": "insurance_intel",
+            "label": "Insurance & Market Intel",
+            "description": "Coverage + live regional price indices",
+            "proof": "Livestock cover · live price indices",
+            "cta_label": "Get Insurance & Intel →",
+            "icon": "ShieldCheck",
+            "feedback": {
+              "subtext": "Our partners will prepare cover options and market-price insights for your region.",
+              "tag": "Insurance & Market Intel"
+            }
+          }
+        ],
+        "skip_cta": "Not sure yet — just connect me"
+      }
+    },
+    {
+      "id": "success",
+      "type": "confirmation",
+      "content": {
+        "headline": ["You're in,", "{name}."],
+        "subtext": "Your Flockr access is being prepared. A member of our team will reach out shortly to get you trading.",
+        "multi_subtext": "Our teams are preparing access across everything you selected. Expect a message within 24 hours.",
+        "skip_subtext": "A member of the Flockr team will be in touch shortly to get you set up.",
+        "tag_fallback": "Flockr",
+        "cta": "Browse the Marketplace",
+        "next_steps": [
+          "Buyer pays into Flockr's bank escrow",
+          "Escrow confirms funds to both parties",
+          "Animal ships via a verified transporter",
+          "Buyer confirms it matches the listing",
+          "Funds release to the seller — done"
+        ]
+      }
+    }
+  ],
+  "flow_logic": {
+    "entry": "splash",
+    "transitions": {
+      "splash": "name",
+      "name": "organisation",
+      "organisation": "contact",
+      "contact": "product_list",
+      "product_list": {
+        "select": "success",
+        "skip": "success"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Self-hosted fonts (Flockr spec: Lora display + Work Sans UI)        */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/lora-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url("/fonts/lora-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url("/fonts/lora-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Work Sans Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/work-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@theme {
+  /* --- Backgrounds (dark "Ledger" direction) --- */
+  --color-bg-base: #180900;
+  --color-bg-raised: #2c1400;
+  --color-bg-overlay: #3d1e06;
+
+  /* --- Brand brown ramp (from logo #744214) --- */
+  --color-brand-strong: #744214;
+  --color-brand: #c1743a;
+  --color-brand-hover: #d4844a;
+  --color-accent: #e09960;
+
+  /* --- Sparing accents --- */
+  --color-gold: #d9a441;
+  --color-gold-hover: #e6b858;
+  --color-green: #4b9e6a;
+  --color-danger: #c4502a;
+  --color-danger-strong: #ee4444;
+
+  /* --- Foreground (warm, on dark) --- */
+  --color-fg: #ffffff;
+  --color-fg-secondary: rgba(255, 255, 255, 0.55);
+  --color-fg-muted: rgba(255, 255, 255, 0.32);
+
+  /* --- Borders --- */
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border: rgba(255, 255, 255, 0.15);
+
+  /* --- Light surfaces (admin) --- */
+  --color-light-bg: #f5ede3;
+  --color-light-surface: #ffffff;
+  --color-light-border: rgba(97, 48, 8, 0.12);
+  --color-ink: #180900;
+
+  /* --- Back-compat aliases (legacy cs-* names) --- */
+  --color-cs-navy-deep: #180900;
+  --color-cs-navy-mid: #2c1400;
+  --color-cs-navy-surface: #3d1e06;
+  --color-cs-navy-border: rgba(255, 255, 255, 0.08);
+  --color-cs-blue: #c1743a;
+  --color-cs-blue-hover: #d4844a;
+  --color-cs-blue-dark: #a55f28;
+  --color-cs-blue-stat: #e09960;
+  --color-text-dark-primary: #ffffff;
+  --color-text-dark-secondary: rgba(255, 255, 255, 0.55);
+  --color-text-dark-tertiary: rgba(255, 255, 255, 0.32);
+  --color-cs-light-bg: #f5ede3;
+  --color-cs-light-border: rgba(97, 48, 8, 0.12);
+
+  /* --- Typography --- */
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Work Sans Variable", system-ui, -apple-system, sans-serif;
+
+  /* --- Radii (Flockr 6 / 10 / 16) --- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* --- Motion (restrained: fast opacity/color fades) --- */
+  --transition-standard: 150ms cubic-bezier(0, 0, 0.2, 1);
+
+  /* --- Breakpoint used by headlines --- */
+  --breakpoint-xs: 400px;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-bg-base text-fg;
+    font-optical-sizing: auto;
+  }
+
+  /* FOUT gate: hold display (Lora) text until the real font is ready */
+  html.fonts-pending .font-display {
+    opacity: 0;
+  }
+  html.fonts-ready .font-display {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.fonts-pending .font-display,
+    html.fonts-ready .font-display {
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  .precision-input-wrap {
+    @apply relative flex flex-col gap-2;
+  }
+
+  .precision-label {
+    @apply text-[10px] uppercase tracking-[0.10em] text-fg-muted;
+  }
+
+  .precision-input {
+    @apply w-full border-b border-border bg-transparent py-2.5 text-base text-fg outline-none transition-colors duration-150 focus:border-b-brand;
+  }
+
+  .precision-card {
+    @apply flex flex-col gap-2 rounded-[var(--radius-lg)] border border-border-subtle bg-bg-raised p-4 transition-colors duration-150 hover:border-brand/50 hover:bg-bg-overlay;
+  }
+
+  .precision-card-selected {
+    @apply border-brand bg-bg-overlay;
+  }
+
+  /* Shared eyebrow / step label */
+  .step-label {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-accent;
+  }
+}

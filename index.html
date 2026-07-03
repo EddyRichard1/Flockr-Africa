@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" class="fonts-pending">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#180900" />
+    <link rel="icon" type="image/png" href="/brand/flockr-mark.png" />
+    <title>Flockr | Every animal. Every trade. One ledger.</title>
+
+    <!-- Above-the-fold assets: display font weights + splash logo -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/lora-latin-600-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/lora-latin-700-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/work-sans-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="image" href="/brand/flockr-white.png" fetchpriority="high" />
+
+    <!-- FOUT gate: reveal display text only once the real font is ready -->
+    <script>
+      (function () {
+        var root = document.documentElement;
+        function ready() {
+          root.classList.remove("fonts-pending");
+          root.classList.add("fonts-ready");
+        }
+        if (document.fonts && document.fonts.ready) {
+          Promise.all([
+            document.fonts.load('600 1em "Lora"'),
+            document.fonts.load('700 1em "Lora"'),
+          ]).catch(function () {}).finally(function () {
+            document.fonts.ready.then(ready);
+          });
+          // Safety: never leave text hidden
+          setTimeout(ready, 2500);
+        } else {
+          ready();
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
